@@ -1,0 +1,14 @@
+{
+  "name": "schedule-pomodoro",
+  "version": "1.0.0",
+  "description": "Desktop schedule manager with Pomodoro timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.7.5"
+  }
+}

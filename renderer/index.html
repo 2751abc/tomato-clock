@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Schedule Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Left Panel -->
+    <aside id="left-panel">
+      <!-- Calendar will be rendered here -->
+      <div id="calendar-container"></div>
+      <!-- Pomodoro timer will be rendered here -->
+      <div id="pomodoro-container"></div>
+    </aside>
+
+    <!-- Right Panel -->
+    <main id="right-panel">
+      <div id="right-header">
+        <h2 id="selected-date-heading"></h2>
+        <div class="header-actions">
+          <button id="btn-settings" class="btn-icon" title="Settings">&#9881;</button>
+          <button id="btn-new-event" class="btn btn-primary">+ New Event</button>
+        </div>
+      </div>
+      <div id="event-list-container">
+        <div id="event-list"></div>
+        <div id="empty-state" class="empty-state">No events for this day. Click "+ New Event" to add one.</div>
+      </div>
+      <div id="event-editor" class="hidden">
+        <h3 id="editor-title">New Event</h3>
+        <form id="event-form">
+          <input type="hidden" id="event-id">
+          <div class="form-group">
+            <label for="event-title">Title</label>
+            <input type="text" id="event-title" required placeholder="Event title">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event-date">Date</label>
+              <input type="date" id="event-date" required>
+            </div>
+            <div class="form-group">
+              <label for="event-time">Time</label>
+              <input type="time" id="event-time">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="event-desc">Description</label>
+            <textarea id="event-desc" rows="3" placeholder="Optional description"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Settings</h3>
+          <button id="btn-close-settings" class="btn-icon">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="setting-work">Work Duration (minutes)</label>
+            <input type="number" id="setting-work" min="1" max="120" value="25">
+          </div>
+          <div class="form-group">
+            <label for="setting-break">Break Duration (minutes)</label>
+            <input type="number" id="setting-break" min="1" max="60" value="5">
+          </div>
+          <div class="form-group">
+            <label for="setting-long-break">Long Break Duration (minutes)</label>
+            <input type="number" id="setting-long-break" min="1" max="60" value="15">
+          </div>
+          <div class="form-group">
+            <label for="setting-interval">Long Break Interval (sessions)</label>
+            <input type="number" id="setting-interval" min="1" max="10" value="4">
+          </div>
+          <div class="form-group">
+            <label>Theme</label>
+            <div class="theme-toggle">
+              <button id="btn-theme-light" class="btn btn-small">Light</button>
+              <button id="btn-theme-dark" class="btn btn-small btn-secondary">Dark</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="date-utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="notifications.js"></script>
+  <script src="calendar.js"></script>
+  <script src="events.js"></script>
+  <script src="pomodoro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
