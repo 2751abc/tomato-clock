@@ -3,3 +3,6 @@ dist/
 .env
 *.log
 .claude/settings.local.json
+.mcp.json
+*.pdf
+文献合集（lifecanvas）/*.pdf
